@@ -35,14 +35,12 @@ export default function AdminLoginPage() {
     // Load remembered credentials on mount
     useEffect(() => {
         setMounted(true);
+        localStorage.removeItem('admin_rememberedPassword');
+
         const storedEmail = localStorage.getItem('admin_rememberedEmail');
         if (storedEmail) {
             setEmail(storedEmail);
             setRememberMe(true);
-        }
-        const storedPassword = localStorage.getItem('admin_rememberedPassword');
-        if (storedPassword) {
-            setPassword(storedPassword);
         }
     }, []);
 
@@ -65,7 +63,7 @@ export default function AdminLoginPage() {
             if (res.ok) {
                 if (rememberMe) {
                     localStorage.setItem('admin_rememberedEmail', email);
-                    localStorage.setItem('admin_rememberedPassword', password);
+                    localStorage.removeItem('admin_rememberedPassword');
                 } else {
                     localStorage.removeItem('admin_rememberedEmail');
                     localStorage.removeItem('admin_rememberedPassword');

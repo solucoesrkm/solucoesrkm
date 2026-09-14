@@ -14,7 +14,7 @@ export async function GET() {
     if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const role = await getSystemRole(session.userId);
-    if (!role) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    if (!role || !canEdit(role)) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
     const data = await getSiteSettings('api_keys');
     return NextResponse.json(data || {});
