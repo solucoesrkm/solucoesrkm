@@ -13,11 +13,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     const routes = [
         '', // Landing page (/)
+        '/tracka',
         '/about',
+        '/faq',
+        '/help',
         '/terms',
         '/privacy',
+        '/cookies',
         '/legal',
-        '/help',
     ];
 
     const entries: MetadataRoute.Sitemap = [];
